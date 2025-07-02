@@ -10,5 +10,31 @@
 <body>
     <div class="book-card">
     </div>
+    <div class="misc"></div>
+    <dialog id="add">
+        <form>
+            <div class="add-labels">
+                <label for="title-add">Enter book title:</label>
+                <input type="text" name="title-add" id="title-add" required />
+            </div>
+            <div class="add-labels">
+                <label for="author-add">Enter author name</label>
+                <input type="text" name="author-add" id="author-add" required/>
+            </div>
+            <div class="add-labels">
+                <label for="pages-add">Enter number of pages</label>
+                <input type="number" name="pages-add" id="pages-add" required/>
+            </div>
+            <fieldset>
+                <legend>Have you read it?</legend>
+                <input type="radio" name="read" value="yes" id="read-yes" checked>
+                <label for="read-yes">Yes</label>
+                <input type="radio" name="read" value="no" id="read-no">
+                <label for="">No</label>
+            </fieldset>
+            <button type="submit" id="add-book">Add</button>
+            <button id="cancel" onclick="document.getElementById('add').close()">Cancel</button>
+        </form>
+    </dialog>
 </body>
 </html>
