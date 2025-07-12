@@ -1,15 +1,19 @@
 const myLibrary=[]
 
-function Book(title, author, pages, read, id) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.id = id;
-    this.info = function() {
-        return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? 'read' : 'not read yet'}`;
-    };
+class Book{
+    constructor(title, author, pages, read, id){
+        this.title=title;
+        this.author=author;
+        this.pages=pages;
+        this.read=read;
+        this.id=id;
+    }
+    
+    toggleReadStatus(){
+        this.read=!this.read;
+    }
 }
+
 
 Book.prototype.toggleReadStatus = function () {
     this.read = !this.read;
@@ -107,13 +111,11 @@ form.addEventListener('submit', (e)=>{
 removeButton.addEventListener('click', () => {
     const bookId = bookCard.getAttribute('data-id');
 
-    // Find index of the book with that ID
     const index = myLibrary.findIndex(book => book.id === bookId);
 
     if (index !== -1) {
-        myLibrary.splice(index, 1); // Remove the book from the array
+        myLibrary.splice(index, 1);
 
-        // Optional: show the next book, or handle if library is now empty
         if (myLibrary.length > 0) {
             displayBook(myLibrary[index % myLibrary.length]);
         } else {
