@@ -1,3 +1,19 @@
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --danger: #dc3545;
+    --danger-dark: #c82333;
+    --success: #28a745;
+    --success-dark: #218838;
+    --muted: #6c757d;
+    --muted-dark: #5a6268;
+    --text: #333;
+    --text-light: #555;
+    --border: #ccc;
+    --bg: #f4f4f4;
+    --card-bg: #fff;
+}
+
 body {
     font-family: Arial, sans-serif;
     display: flex;
@@ -5,14 +21,14 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background-color: #f4f4f4;
+    background-color: var(--bg);
     margin: 0;
     padding: 20px;
     box-sizing: border-box;
 }
 
 .book-card {
-    background-color: #ffffff;
+    background-color: var(--card-bg);
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 30px;
@@ -24,13 +40,13 @@ body {
     flex-direction: column;
     gap: 15px;
     box-sizing: border-box;
-    position: relative; /* Needed for absolute positioning of buttons if desired */
+    position: relative;
 }
 
 .book-title {
     font-size: 1.8em;
     font-weight: bold;
-    color: #333;
+    color: var(--text);
     margin-bottom: 10px;
 }
 
@@ -38,26 +54,13 @@ body {
 .book-pages,
 .book-read {
     font-size: 1.1em;
-    color: #555;
+    color: var(--text-light);
 }
 
-.book-author::before {
-    content: 'By ';
-    font-weight: normal;
-}
 
-.book-pages::before {
-    content: 'Pages: ';
-    font-weight: normal;
-}
-
-.book-read::before {
-    content: 'Read: ';
-    font-weight: normal;
-}
-
-.book-card button {
-    background-color: #007bff;
+.book-card button,
+.misc button,
+dialog button {
     color: white;
     border: none;
     border-radius: 5px;
@@ -65,15 +68,20 @@ body {
     font-size: 1em;
     cursor: pointer;
     transition: background-color 0.3s ease;
+}
+
+.book-card button {
+    background-color: var(--primary);
     margin-top: 10px;
 }
 
-.book-card button:hover {
-    background-color: #0056b3;
+.book-card button:hover,
+.misc button:hover,
+dialog button:hover {
+    background-color: var(--primary-dark);
 }
 
-/* Specific button styling for navigation and actions within the card */
-.book-card button:nth-of-type(1) { /* Previous button */
+.book-card button:nth-of-type(1) {
     position: absolute;
     left: 15px;
     top: 50%;
@@ -81,7 +89,7 @@ body {
     padding: 8px 12px;
 }
 
-.book-card button:nth-of-type(2) { /* Next button */
+.book-card button:nth-of-type(2) {
     position: absolute;
     right: 15px;
     top: 50%;
@@ -89,42 +97,21 @@ body {
     padding: 8px 12px;
 }
 
-.book-card button:nth-of-type(3) { /* Remove button */
-    background-color: #dc3545;
-}
+.book-card button:nth-of-type(3) { background-color: var(--danger); }
+.book-card button:nth-of-type(3):hover { background-color: var(--danger-dark); }
+.book-card button:nth-of-type(4) { background-color: var(--success); }
+.book-card button:nth-of-type(4):hover { background-color: var(--success-dark); }
 
-.book-card button:nth-of-type(3):hover {
-    background-color: #c82333;
-}
-
-.book-card button:nth-of-type(4) { /* Toggle Read Status button */
-    background-color: #28a745;
-}
-
-.book-card button:nth-of-type(4):hover {
-    background-color: #218838;
-}
-
-.misc {
-    margin-top: 20px;
-}
+.misc { margin-top: 20px; }
 
 .misc button {
-    background-color: #6c757d;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    background-color: var(--muted);
     padding: 12px 20px;
     font-size: 1.1em;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 
-.misc button:hover {
-    background-color: #5a6268;
-}
+.misc button:hover { background-color: var(--muted-dark); }
 
-/* Dialog (Modal) Styling */
 dialog {
     border: none;
     border-radius: 10px;
@@ -132,7 +119,7 @@ dialog {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     width: 90%;
     max-width: 500px;
-    background-color: #fff;
+    background-color: var(--card-bg);
 }
 
 dialog::backdrop {
@@ -142,7 +129,7 @@ dialog::backdrop {
 
 dialog h2 {
     margin-top: 0;
-    color: #333;
+    color: var(--text);
     text-align: center;
     margin-bottom: 25px;
 }
@@ -161,21 +148,29 @@ dialog form {
 .add-labels label {
     margin-bottom: 5px;
     font-weight: bold;
-    color: #555;
+    color: var(--text-light);
 }
 
 .add-labels input[type="text"],
 .add-labels input[type="number"] {
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 1em;
     width: 100%;
     box-sizing: border-box;
 }
 
+.error {
+    display: block;
+    min-height: 1.1em;
+    margin-top: 4px;
+    font-size: 0.9em;
+    color: var(--danger);
+}
+
 fieldset {
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 15px;
     margin-top: 10px;
@@ -183,69 +178,36 @@ fieldset {
 
 legend {
     font-weight: bold;
-    color: #555;
+    color: var(--text-light);
     padding: 0 5px;
 }
 
-fieldset input[type="radio"] {
-    margin-right: 5px;
-}
-
-fieldset label {
-    margin-right: 15px;
-    color: #666;
-}
+fieldset input[type="radio"] { margin-right: 5px; }
+fieldset label { margin-right: 15px; color: #666; }
 
 dialog button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 12px 20px;
-    font-size: 1.1em;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    background-color: var(--primary);
     margin-top: 15px;
 }
 
 dialog button#cancel {
-    background-color: #6c757d;
+    background-color: var(--muted);
     margin-left: 10px;
 }
 
-dialog button#cancel:hover {
-    background-color: #5a6268;
-}
+dialog button#cancel:hover { background-color: var(--muted-dark); }
 
-dialog button#add-book {
-    background-color: #28a745;
-}
+dialog button#add-book { background-color: var(--success); }
 
-dialog button#add-book:hover {
-    background-color: #218838;
-}
+dialog button#add-book:hover { background-color: var(--success-dark); }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
-    .book-card {
-        padding: 20px;
-    }
-
-    .book-title {
-        font-size: 1.5em;
-    }
-
+    .book-card { padding: 20px; }
+    .book-title { font-size: 1.5em; }
     .book-author,
     .book-pages,
-    .book-read {
-        font-size: 1em;
-    }
-
-    .book-card button {
-        font-size: 0.9em;
-        padding: 8px 12px;
-    }
-
+    .book-read { font-size: 1em; }
+    .book-card button { font-size: 0.9em; padding: 8px 12px; }
     .book-card button:nth-of-type(1),
     .book-card button:nth-of-type(2) {
         position: static;
@@ -253,13 +215,6 @@ dialog button#add-book:hover {
         width: auto;
         margin: 5px;
     }
-
-    dialog {
-        padding: 20px;
-    }
-
-    dialog button {
-        padding: 10px 15px;
-        font-size: 1em;
-    }
+    dialog { padding: 20px; }
+    dialog button { padding: 10px 15px; font-size: 1em; }
 }

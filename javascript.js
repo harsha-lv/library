@@ -137,3 +137,44 @@ toggleReadButton.addEventListener('click', () => {
         displayBook(book);            
     }
 });
+
+const titleForm = document.getElementById("title-add");
+const authorForm = document.getElementById("author-add");
+const pagesForm = document.getElementById("pages-add");
+const errorMsgTitle =  document.getElementById("title-error");
+const errorMsgPages = document.getElementById("pages-error");
+
+titleForm.addEventListener("input", (e) => {
+    if (titleForm.validity.valid){
+        errorMsgTitle.textContent="";
+        errorMsgPages.className="error";
+    }
+    else{
+        if (titleForm.validity.valueMissing){
+            errorMsgTitle.textContent="You need to enter a title";
+        }
+        else if (titleForm.validity.typeMismatch){
+            errorMsgTitle.textContent="Not a valid title";
+        }
+        errorMsgTitle.classList.add("active");
+        e.preventDefault();
+    }
+})
+
+pagesForm.addEventListener("input", (e) => {
+    if (pagesForm.validity.valid){
+        errorMsgPages.textContent="";
+        errorMsgPages.className="error";
+    }
+    else{
+        if (pagesForm.validity.valueMissing){
+            errorMsgPages.textContent="You need to enter number of pages";
+        }
+        else if (pagesForm.validity.typeMismatch){
+            errorMsgPages.textContent="Not valid";
+        }
+        errorMsgPages.classList.add("active");
+        e.preventDefault();
+    }
+})
+
